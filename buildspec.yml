@@ -19,13 +19,16 @@ phases:
     - docker tag $REPOSITORY_URI:latest $REPOSITORY_URI:$IMAGE_TAG
     - docker images
   post_build:
-    commands:
+  commands:
     - echo Build completed on `date`
-    - docker images
+    - echo Pushing image to ECR
     - docker push $REPOSITORY_URI:latest
     - docker push $REPOSITORY_URI:$IMAGE_TAG
-    - printf '[{"name":"spring-demo-ecr","imageUri":"%s"}]' $REPOSITORY_URI:$IMAGE_TAG > imagedefinitions.json
-    - - cat imagedefinitions.json
+    - echo Creating image definitions file
+    - DOCKER_CONTAINER_NAME=spring-demo-ecr
+    - printf '[{"name":"%s","imageUri":"%s"}]' "$DOCKER_CONTAINER_NAME" "$REPOSITORY_URI:$IMAGE_TAG" > imagedefinitions.json
+    - echo Printing imagedefinitions.json
+    - cat imagedefinitions.json
 artifacts:
   files:
     - imagedefinitions.json
