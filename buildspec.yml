@@ -25,7 +25,7 @@ phases:
     - docker push $REPOSITORY_URI:latest
     - docker push $REPOSITORY_URI:$IMAGE_TAG
     - printf '[{"name":"spring-demo-ecr","imageUri":"%s"}]' $REPOSITORY_URI:$IMAGE_TAG > imagedefinitions.json
-    - cat imagedefinitions.json:set number
+    - - cat imagedefinitions.json
 artifacts:
   files:
     - imagedefinitions.json
